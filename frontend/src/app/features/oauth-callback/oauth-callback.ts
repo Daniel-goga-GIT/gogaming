@@ -5,7 +5,7 @@ import { AuthService } from '../../core/services/auth';
 import { NotificationService } from '../../core/services/notification.service';
 
 /**
- * Vuelta del login con Google: el backend redirige a /oauth2/callback#token=... (o #error=...).
+ * Vuelta del login con Google: el backend redirige a /login/google#token=... (o #error=...).
  * El token va en el fragmento para que no viaje a ningún servidor; se guarda y se limpia la URL.
  */
 @Component({

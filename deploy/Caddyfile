@@ -1,0 +1,32 @@
+# Un solo dominio para todo: Caddy obtiene el certificado HTTPS solo (Let's Encrypt).
+{$DOMAIN} {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		X-Frame-Options "DENY"
+		-Server
+	}
+
+	# Backend: API, flujo OAuth2 con Google y documentación Swagger.
+	# Ojo: /login/google es del frontend (vuelta del login con Google); /oauth2/* y /login/oauth2/* son del backend.
+	@backend path /api/* /oauth2/* /login/oauth2/* /swagger-ui* /api-docs*
+	handle @backend {
+		reverse_proxy api:8081
+	}
+
+	# Frontend (SPA): cualquier otra ruta sirve index.html.
+	handle {
+		root * /srv
+		# Los .js y .css llevan hash en el nombre: se pueden cachear para siempre.
+		# El resto (index.html y las rutas de la SPA) se revalida siempre para ver cada versión nueva.
+		@hashed path *.js *.css
+		header @hashed Cache-Control "public, max-age=31536000, immutable"
+		@other not path *.js *.css
+		header @other Cache-Control "no-cache"
+		try_files {path} /index.html
+		file_server
+	}
+}

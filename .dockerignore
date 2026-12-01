@@ -1,0 +1,14 @@
+# Contexto de deploy/web.Dockerfile (la raíz del repo): solo hace falta el código del frontend y deploy/.
+.git
+**/node_modules
+**/dist
+**/.angular
+**/target
+**/.env
+**/.env.*
+!**/.env.example
+**/*.jks
+backend/uploads
+backend/storage
+docs
+mcp-server

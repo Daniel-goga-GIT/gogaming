@@ -13,6 +13,7 @@ import com.gogaming.dtos.TicketResponseDTO;
 import com.gogaming.entities.Producto;
 import com.gogaming.entities.User;
 import com.gogaming.repositories.ProductoRepository;
+import jakarta.annotation.PostConstruct;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -69,6 +70,14 @@ public class StripePaymentService {
         this.ticketService = ticketService;
         this.userService = userService;
         this.emailService = emailService;
+    }
+
+    /** GoGaming es una demo: con una clave de modo live (sk_live_, rk_live_) la aplicación no arranca. */
+    @PostConstruct
+    void comprobarModoTest() {
+        if (secretKey != null && secretKey.contains("_live_")) {
+            throw new IllegalStateException("STRIPE_SECRET_KEY es de modo live; GoGaming solo admite claves de test");
+        }
     }
 
     private StripeClient client() {

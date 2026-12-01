@@ -1,0 +1,69 @@
+# Producción en un solo servidor: MariaDB + backend + Caddy (HTTPS automático y frontend).
+#   cd deploy && cp .env.example .env   (rellenar con claves NUEVAS)
+#   docker compose up -d --build
+# Solo Caddy expone puertos (80/443). La BD y el backend quedan en la red interna de Docker.
+name: gogaming
+
+services:
+  db:
+    image: mariadb:11.4
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?falta DB_ROOT_PASSWORD}
+      MARIADB_DATABASE: ${DB_DATABASE:-gogaming}
+      MARIADB_USER: ${DB_USER:-gogaming}
+      MARIADB_PASSWORD: ${DB_PASSWORD:?falta DB_PASSWORD}
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  api:
+    build: ../backend
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      # Lo que depende del dominio, de la red interna o de la imagen se fija aquí (gana a lo que traiga .env)
+      SERVER_PORT: "8081"
+      UPLOAD_PATH: /app/uploads
+      JWT_KEYSTORE_PATH: /app/certs/jwt.jks
+      FORWARD_HEADERS_STRATEGY: framework
+      DB_URL: jdbc:mariadb://db:3306/${DB_DATABASE:-gogaming}
+      DB_DRIVER: org.mariadb.jdbc.Driver
+      BACKEND_BASE_URL: https://${DOMAIN:?falta DOMAIN}
+      FRONTEND_BASE_URL: https://${DOMAIN}
+      CORS_ALLOWED_ORIGINS: https://${DOMAIN}
+    volumes:
+      - uploads:/app/uploads
+      # Keystore JWT generado en el servidor (ver DEPLOY.md). Debe poder leerlo el usuario 10001 del contenedor.
+      - ./certs/jwt.jks:/app/certs/jwt.jks:ro
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build:
+      context: ..
+      dockerfile: deploy/web.Dockerfile
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${DOMAIN}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - api
+
+volumes:
+  db_data:
+  uploads:
+  caddy_data:
+  caddy_config:

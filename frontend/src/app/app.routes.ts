@@ -31,7 +31,8 @@ export const routes: Routes = [
   { path: 'buscar', component: Buscar },
   { path: 'login', component: Login },
   { path: 'register', component: Register },
-  { path: 'oauth2/callback', component: OAuthCallback },
+  // Vuelta del login con Google. No puede ser /oauth2/callback: esa ruta es del backend y en producción comparten dominio.
+  { path: 'login/google', component: OAuthCallback },
 
 
   // Catálogo: un listado por categoría (/ratones, /teclados, ...) y una ficha común.

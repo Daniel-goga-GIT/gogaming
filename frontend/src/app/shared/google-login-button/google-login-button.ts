@@ -4,7 +4,7 @@ import { environment } from '../../../environments/environments';
 
 /**
  * Botón «Iniciar sesión con Google». Lleva al flujo OAuth2 del backend, que vuelve a
- * /oauth2/callback con el token. Es un enlace normal (no routerLink) porque sale de la app.
+ * /login/google con el token. Es un enlace normal (no routerLink) porque sale de la app.
  */
 @Component({
   selector: 'app-google-login-button',

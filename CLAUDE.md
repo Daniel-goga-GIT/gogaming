@@ -31,7 +31,7 @@ Las compras se guardan en `Ticket` y `LineaTicket`. También hay `Resena`, `User
 5. ~~`pom.xml` con dependencias duplicadas y sin usar~~ → limpiado el 26 nov. También se ha renombrado el paquete y springdoc pasa a 3.0.3 (la rama de Spring Boot 4).
 6. ~~Tailwind 3 y 4 mezclados~~ → solo Tailwind 3.4 (Angular lo detecta por `tailwind.config.js`; `postcss.config.js` no se usaba). Pasar a la v4 cambiaría valores por defecto y obligaría a revisar toda la UI.
 7. ~~Stripe no estaba integrado~~ → **Stripe Checkout integrado** (ver sección «Pagos con Stripe»).
-8. ~~Tests de relleno~~ → backend: 34 unitarios + 9 de integración con Testcontainers (`./mvnw verify`, necesita Docker); frontend: 31 con Karma (`npm run test:ci`) y `npm run i18n:check`. CI en `.github/workflows/ci.yml`. README con capturas en la raíz. El bundle inicial (641 kB) supera el presupuesto de 500 kB de `angular.json`. Repo git nuevo en `gogaming/` (historial limpio desde el 23 nov 2026).
+8. ~~Tests de relleno~~ → backend: 34 unitarios + 9 de integración con Testcontainers (`./mvnw verify`, necesita Docker); frontend: 31 con Karma (`npm run test:ci`) y `npm run i18n:check`. CI en `.github/workflows/ci.yml`. README con capturas en la raíz. Bundle inicial: 499 kB (presupuesto de 500 kB) gracias al lazy loading de todas las rutas salvo la portada (1 dic): las páginas nuevas, con `loadComponent`. Repo git nuevo en `gogaming/` (historial limpio desde el 23 nov 2026).
 9. ~~Login/registro/2FA y OAuth sin revisar~~ → revisados el 26 nov (ver «Autenticación»). Login con Google **probado y funcionando** el 26 nov. Cliente OAuth «Cliente web 1» del proyecto `gogaming-oauth2` de Google Cloud, con estas URIs de redirección: `http://localhost:8081/oauth2/callback` (local) y `https://www.gogaming.es/oauth2/callback` (antigua: sustituirla por `https://DOMINIO/oauth2/callback` al desplegar).
 10. ~~`permitAll` de productos sin filtrar por método~~ → ahora solo `GET /api/v1/productos/**` es público.
 
@@ -134,6 +134,6 @@ Estado al cierre del 26 nov 2026: pasos 1 a 6 hechos; el 7 depende de decisiones
    - Hook `PreToolUse` en `.claude/settings.json` → `.claude/hooks/proteger-env.js` (Node, porque no hay `jq`). Niega Edit/Write/MultiEdit/NotebookEdit sobre `backend/.env` y `backend/.env.*`, salvo `.env.example`. Probado: bloquea en vivo.
    - Skill `/revisar` (`.claude/skills/revisar/SKILL.md`): backend (`verify` con Docker, `test` sin él), build, `test:ci`, `i18n:check` y `npm test` del MCP, con un resumen en tabla. Solo informa, no corrige.
 
-Otros pendientes conocidos: cancelar pedidos (reembolso en Stripe + reponer stock) y el bundle inicial por encima del presupuesto de 500 kB.
+Otros pendientes conocidos: cancelar pedidos (reembolso en Stripe + reponer stock). El bundle inicial va justo (499 kB de 500): vigilarlo al añadir dependencias al arranque.
 
 Estado local al cerrar el 27 nov: BD con 2 pedidos de prueba (GG-261126-LLVX2 y GG-261126-FVY2Y) y stock de Beast X Pro en 16. Los cursos y el portfolio se siguen en `Portfolio/CLAUDE.md`.

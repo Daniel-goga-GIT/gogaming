@@ -1,52 +1,39 @@
-import { Buscar } from './features/buscar/buscar';
 import { Routes } from '@angular/router'
 import { Home } from './features/home/home'
-import { About } from './features/about/about'
-import { Login } from './features/login/login'
-import { Register } from './features/register/register'
-import { Forbidden } from './features/forbidden/forbidden';
-import { Error404 } from './features/error404/error404';
-import { Dashboard } from './features/dashboard/dashboard';
-import { Twofactor } from './features/twofactor/twofactor'
-import { Me } from './features/me/me';
-import { Cart } from './features/cart/cart';
-import { PagoCompletado } from './features/pago-completado/pago-completado';
-import { OAuthCallback } from './features/oauth-callback/oauth-callback';
-import { Legal } from './features/legal/legal';
-
-import { ListadoProductos } from './features/productos/listado/listado-productos';
-import { DetalleProducto } from './features/productos/detalle/detalle-producto';
 import { CATEGORIAS } from './core/catalogo';
 
 import { authGuard } from './core/guards/auth-guard';
 import { authGuardLogin } from './core/guards/auth-login';
 
-
+// Solo la portada va en el bundle inicial; el resto de páginas se descargan al visitarlas (lazy loading).
 export const routes: Routes = [
   { path: '', component: Home },
-  { path: 'dashboard', component: Dashboard, canActivate: [authGuard] },
-  { path: 'twofactor', component: Twofactor },
-  { path: 'about', component: About },
-  { path: 'aviso-legal', component: Legal },
-  { path: 'buscar', component: Buscar },
-  { path: 'login', component: Login },
-  { path: 'register', component: Register },
+  { path: 'dashboard', loadComponent: () => import('./features/dashboard/dashboard').then(m => m.Dashboard), canActivate: [authGuard] },
+  { path: 'twofactor', loadComponent: () => import('./features/twofactor/twofactor').then(m => m.Twofactor) },
+  { path: 'about', loadComponent: () => import('./features/about/about').then(m => m.About) },
+  { path: 'aviso-legal', loadComponent: () => import('./features/legal/legal').then(m => m.Legal) },
+  { path: 'buscar', loadComponent: () => import('./features/buscar/buscar').then(m => m.Buscar) },
+  { path: 'login', loadComponent: () => import('./features/login/login').then(m => m.Login) },
+  { path: 'register', loadComponent: () => import('./features/register/register').then(m => m.Register) },
   // Vuelta del login con Google. No puede ser /oauth2/callback: esa ruta es del backend y en producción comparten dominio.
-  { path: 'login/google', component: OAuthCallback },
-
+  { path: 'login/google', loadComponent: () => import('./features/oauth-callback/oauth-callback').then(m => m.OAuthCallback) },
 
   // Catálogo: un listado por categoría (/ratones, /teclados, ...) y una ficha común.
-  ...CATEGORIAS.map(c => ({ path: c.ruta.slice(1), component: ListadoProductos, data: { categoria: c.slug } })),
-  { path: 'productos/:categoria/:id', component: DetalleProducto },
+  ...CATEGORIAS.map(c => ({
+    path: c.ruta.slice(1),
+    loadComponent: () => import('./features/productos/listado/listado-productos').then(m => m.ListadoProductos),
+    data: { categoria: c.slug },
+  })),
+  { path: 'productos/:categoria/:id', loadComponent: () => import('./features/productos/detalle/detalle-producto').then(m => m.DetalleProducto) },
 
   // Carrito y pagos
-  { path: 'cesta', component: Cart },
-  { path: 'pago-completado', component: PagoCompletado, canActivate: [authGuardLogin] },
+  { path: 'cesta', loadComponent: () => import('./features/cart/cart').then(m => m.Cart) },
+  { path: 'pago-completado', loadComponent: () => import('./features/pago-completado/pago-completado').then(m => m.PagoCompletado), canActivate: [authGuardLogin] },
 
   // Perfil
-  { path: 'me', component: Me, canActivate: [authGuardLogin] },
+  { path: 'me', loadComponent: () => import('./features/me/me').then(m => m.Me), canActivate: [authGuardLogin] },
 
   // Errores
-  { path: 'forbidden', component: Forbidden },
-  { path: '**', component: Error404 }
+  { path: 'forbidden', loadComponent: () => import('./features/forbidden/forbidden').then(m => m.Forbidden) },
+  { path: '**', loadComponent: () => import('./features/error404/error404').then(m => m.Error404) }
 ]

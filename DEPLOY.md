@@ -19,7 +19,11 @@ Frontend: `environments.prod.ts` usa `apiUrl: '/api'` (relativa, sin CORS).
    ```bash
    ssh-keygen -t ed25519 -f ~/.ssh/oracle_gogaming -C gogaming
    ```
-2. Consola de Oracle → **Compute → Instances → Create instance**:
+2. **Recomendado: `deploy/oracle-crear-vm.py`.** Crea la red (con los puertos 22, 80 y 443 abiertos) y la VM, y reintenta solo cuando hay *Out of capacity*, que es lo habitual en Madrid. Necesita `pip install oci` y una API key en `~/.oci/config` (consola → perfil → *Tokens and keys* → *Add API key*). Oracle limita las peticiones de creación: con `--intervalo 120` (una cada 2 min) evita los 429.
+   ```bash
+   python deploy/oracle-crear-vm.py --intervalo 120
+   ```
+   A mano, desde la consola de Oracle → **Compute → Instances → Create instance**:
    - Imagen: **Canonical Ubuntu 24.04** (la variante aarch64 se elige sola con la forma ARM).
    - Forma: **VM.Standard.A1.Flex** (Ampere), 2 OCPU y 12 GB como máximo (es el límite gratuito).
    - Red: la VCN por defecto, en una subred pública y con **IP pública asignada**.

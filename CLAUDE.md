@@ -31,7 +31,7 @@ Las compras se guardan en `Ticket` y `LineaTicket`. También hay `Resena`, `User
 5. ~~`pom.xml` con dependencias duplicadas y sin usar~~ → limpiado el 26 nov. También se ha renombrado el paquete y springdoc pasa a 3.0.3 (la rama de Spring Boot 4).
 6. ~~Tailwind 3 y 4 mezclados~~ → solo Tailwind 3.4 (Angular lo detecta por `tailwind.config.js`; `postcss.config.js` no se usaba). Pasar a la v4 cambiaría valores por defecto y obligaría a revisar toda la UI.
 7. ~~Stripe no estaba integrado~~ → **Stripe Checkout integrado** (ver sección «Pagos con Stripe»).
-8. ~~Tests de relleno~~ → backend: 34 unitarios + 9 de integración con Testcontainers (`./mvnw verify`, necesita Docker); frontend: 31 con Karma (`npm run test:ci`) y `npm run i18n:check`. CI en `.github/workflows/ci.yml`. README con capturas en la raíz. El bundle inicial (634 kB) supera el presupuesto de 500 kB de `angular.json`. Repo git nuevo en `gogaming/` (historial limpio desde el 23 nov 2026).
+8. ~~Tests de relleno~~ → backend: 34 unitarios + 9 de integración con Testcontainers (`./mvnw verify`, necesita Docker); frontend: 31 con Karma (`npm run test:ci`) y `npm run i18n:check`. CI en `.github/workflows/ci.yml`. README con capturas en la raíz. El bundle inicial (641 kB) supera el presupuesto de 500 kB de `angular.json`. Repo git nuevo en `gogaming/` (historial limpio desde el 23 nov 2026).
 9. ~~Login/registro/2FA y OAuth sin revisar~~ → revisados el 26 nov (ver «Autenticación»). Login con Google **probado y funcionando** el 26 nov. Cliente OAuth «Cliente web 1» del proyecto `gogaming-oauth2` de Google Cloud, con estas URIs de redirección: `http://localhost:8081/oauth2/callback` (local) y `https://www.gogaming.es/oauth2/callback` (para producción; cambiarla si el backend usa otro dominio).
 10. ~~`permitAll` de productos sin filtrar por método~~ → ahora solo `GET /api/v1/productos/**` es público.
 
@@ -129,7 +129,9 @@ Estado al cierre del 26 nov 2026: pasos 1 a 6 hechos; el 7 depende de decisiones
 5. ~~Tests + README con capturas~~ → hecho el 26 nov. Capturas en `docs/screenshots/` (se regeneran con el script de Playwright descrito en «Convenciones de UI»).
 6. ~~Servidor MCP~~ → hecho el 26 nov: `mcp-server/` (TypeScript, `@modelcontextprotocol/sdk` 1.32, stdio) con `buscar_productos`, `ver_producto`, `consultar_stock` y `resumen_pedidos` (este último necesita `GOGAMING_ADMIN_TOKEN`). Configurado en `.mcp.json`. Probado con `npm test` y `npm run smoke` (cliente MCP real).
 7. Despliegue: preparado (`backend/Dockerfile` probado, CORS por defecto = `FRONTEND_BASE_URL`, `FORWARD_HEADERS_STRATEGY`). Falta decidir proveedor y dominio y seguir **`DEPLOY.md`** (claves nuevas, `environments.prod.ts`, Google y webhook de Stripe).
-8. Práctica de los cursos de Claude Code (pendiente, acordado el 27 nov): crear `.claude/settings.json` con un hook `PreToolUse` que bloquee editar `backend/.env`, y un comando/skill `/revisar` que ejecute `./mvnw verify`, `npm run build`, `npm run test:ci` e `npm run i18n:check` y resuma los fallos.
+8. ~~Práctica de los cursos de Claude Code~~ → hecho el 1 dic:
+   - Hook `PreToolUse` en `.claude/settings.json` → `.claude/hooks/proteger-env.js` (Node, porque no hay `jq`). Niega Edit/Write/MultiEdit/NotebookEdit sobre `backend/.env` y `backend/.env.*`, salvo `.env.example`. Probado: bloquea en vivo.
+   - Skill `/revisar` (`.claude/skills/revisar/SKILL.md`): backend (`verify` con Docker, `test` sin él), build, `test:ci`, `i18n:check` y `npm test` del MCP, con un resumen en tabla. Solo informa, no corrige.
 
 Otros pendientes conocidos: cancelar pedidos (reembolso en Stripe + reponer stock) y el bundle inicial por encima del presupuesto de 500 kB.
 

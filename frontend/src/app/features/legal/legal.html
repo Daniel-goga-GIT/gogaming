@@ -1,0 +1,44 @@
+<section class="min-h-[75vh] text-gray-800 px-6 md:px-16 py-12">
+  <div class="max-w-3xl w-full mx-auto">
+    <h1 class="text-3xl md:text-4xl font-bold text-red-600 mb-2">{{ 'LEGAL.TITLE' | translate }}</h1>
+    <p class="text-sm text-gray-500 mb-10">{{ 'LEGAL.UPDATED' | translate }}</p>
+
+    <h2 id="demo" class="scroll-mt-40 text-xl font-semibold text-gray-900 mb-2">{{ 'LEGAL.DEMO_TITLE' | translate }}</h2>
+    <p class="text-gray-700 mb-8">{{ 'LEGAL.DEMO_TEXT' | translate }}</p>
+
+    <h2 id="responsable" class="scroll-mt-40 text-xl font-semibold text-gray-900 mb-2">{{ 'LEGAL.OWNER_TITLE' | translate }}</h2>
+    <p class="text-gray-700 mb-8">
+      {{ 'LEGAL.OWNER_TEXT' | translate }}
+      <a [href]="'mailto:' + contacto" class="text-red-600 hover:underline break-all">{{ contacto }}</a>
+    </p>
+
+    <h2 id="pagos" class="scroll-mt-40 text-xl font-semibold text-gray-900 mb-2">{{ 'LEGAL.PAYMENTS_TITLE' | translate }}</h2>
+    <p class="text-gray-700 mb-8">{{ 'LEGAL.PAYMENTS_TEXT' | translate }}</p>
+
+    <h2 id="privacidad" class="scroll-mt-40 text-xl font-semibold text-gray-900 mb-2">{{ 'LEGAL.PRIVACY_TITLE' | translate }}</h2>
+    <div class="text-gray-700 space-y-3 mb-8">
+      <p>{{ 'LEGAL.PRIVACY_DATA' | translate }}</p>
+      <p>{{ 'LEGAL.PRIVACY_PURPOSE' | translate }}</p>
+      <p>{{ 'LEGAL.PRIVACY_THIRD' | translate }}</p>
+      <ul class="list-disc list-inside space-y-1">
+        <li>{{ 'LEGAL.PRIVACY_GOOGLE' | translate }}</li>
+        <li>{{ 'LEGAL.PRIVACY_STRIPE' | translate }}</li>
+        <li>{{ 'LEGAL.PRIVACY_AI' | translate }}</li>
+      </ul>
+      <p>{{ 'LEGAL.PRIVACY_STORAGE' | translate }}</p>
+      <p>{{ 'LEGAL.PRIVACY_RIGHTS' | translate }}</p>
+    </div>
+
+    <h2 id="marcas" class="scroll-mt-40 text-xl font-semibold text-gray-900 mb-2">{{ 'LEGAL.BRANDS_TITLE' | translate }}</h2>
+    <p class="text-gray-700 mb-8">{{ 'LEGAL.BRANDS_TEXT' | translate }}</p>
+
+    <h2 id="codigo" class="scroll-mt-40 text-xl font-semibold text-gray-900 mb-2">{{ 'LEGAL.CODE_TITLE' | translate }}</h2>
+    <p class="text-gray-700 mb-8">{{ 'LEGAL.CODE_TEXT' | translate }}</p>
+
+    <h2 id="contacto" class="scroll-mt-40 text-xl font-semibold text-gray-900 mb-2">{{ 'LEGAL.CONTACT_TITLE' | translate }}</h2>
+    <p class="text-gray-700">
+      {{ 'LEGAL.CONTACT_TEXT' | translate }}
+      <a [href]="'mailto:' + contacto" class="text-red-600 hover:underline break-all">{{ contacto }}</a>
+    </p>
+  </div>
+</section>

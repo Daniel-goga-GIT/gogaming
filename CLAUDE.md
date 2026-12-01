@@ -65,6 +65,7 @@ Recomendado: volver a cambiar las claves que pasaron por el chat (OpenRouter y G
 - Todos los textos visibles van en `assets/i18n/es.json` y `en.json`, nunca escritos en la plantilla. Categorías: `CATEGORY.<tipoProducto>`.
 - Enlaces internos con `routerLink`, nunca `href`, porque `href` recarga toda la app.
 - Buscador global: `/buscar?q=` (busca por nombre o marca en las 6 categorías).
+- **Es una demo, y tiene que notarse** (desde el 1 dic): franja `layout/demo-banner` (dentro de `<main>`, porque el header es `fixed`), aviso «Pago de prueba» en la cesta, `/about` (cómo probarla, pagos de prueba, tecnologías) y `/aviso-legal` (privacidad; contacto `danielgongar8+gogaming@gmail.com`). Nunca prometer envíos, garantías ni devoluciones, tampoco en el prompt del chat. Stripe siempre en modo test.
 - `core/auth.interceptor.ts` añade `Authorization` a las peticiones a nuestra API, y solo si hay token (`Bearer null` rompe los endpoints públicos). Los servicios nuevos no tienen que añadir cabeceras.
 - Roles: `AuthService.isAdmin()` / `hasRole()` (el JWT puede tener varios roles).
 - Revisión visual: script de Playwright con el Chrome del sistema (capturas en escritorio 1366 y móvil 390; usuario QA admin `danielgongar8+qa@gmail.com`, código 2FA leído de la tabla `usuarios.code`).

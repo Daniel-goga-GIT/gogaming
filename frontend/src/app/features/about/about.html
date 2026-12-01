@@ -8,86 +8,49 @@
             {{ 'ABOUT.INTRO' | translate }}
         </p>
 
-        <!-- Sección 1 -->
-        <h2 id="por-que-comprar" class="scroll-mt-40 text-2xl font-semibold text-gray-900 mb-3">{{ 'ABOUT.WHY_BUY_TITLE' | translate }}</h2>
+        <h2 id="como-probar" class="scroll-mt-40 text-2xl font-semibold text-gray-900 mb-3">{{ 'ABOUT.TRY_TITLE' | translate }}</h2>
         <ul class="list-disc list-inside text-gray-700 space-y-1 mb-8">
-            <li>{{ 'ABOUT.WHY_BUY_ITEM1' | translate }}</li>
-            <li>{{ 'ABOUT.WHY_BUY_ITEM2' | translate }}</li>
-            <li>{{ 'ABOUT.WHY_BUY_ITEM3' | translate }}</li>
-            <li>{{ 'ABOUT.WHY_BUY_ITEM4' | translate }}</li>
+            <li>{{ 'ABOUT.TRY_ITEM1' | translate }}</li>
+            <li>{{ 'ABOUT.TRY_ITEM2' | translate }}</li>
+            <li>{{ 'ABOUT.TRY_ITEM3' | translate }}</li>
+            <li>{{ 'ABOUT.TRY_ITEM4' | translate }}</li>
         </ul>
 
-        <!-- Sección 2 -->
-        <h2 id="como-comprar" class="scroll-mt-40 text-2xl font-semibold text-gray-900 mb-3">{{ 'ABOUT.HOW_BUY_TITLE' | translate }}</h2>
+        <h2 id="pagos" class="scroll-mt-40 text-2xl font-semibold text-gray-900 mb-3">{{ 'ABOUT.PAYMENTS_TITLE' | translate }}</h2>
+        <p class="text-gray-700 mb-3">{{ 'ABOUT.PAYMENTS_TEXT' | translate }}</p>
         <ul class="list-disc list-inside text-gray-700 space-y-1 mb-8">
-            <li>{{ 'ABOUT.HOW_BUY_ITEM1' | translate }}</li>
-            <li>{{ 'ABOUT.HOW_BUY_ITEM2' | translate }}</li>
-            <li>{{ 'ABOUT.HOW_BUY_ITEM3' | translate }}</li>
+            <li>{{ 'ABOUT.PAYMENTS_ITEM1' | translate }}</li>
+            <li>{{ 'ABOUT.PAYMENTS_ITEM2' | translate }}</li>
         </ul>
 
-        <!-- Sección 3 -->
-        <h2 id="formas-de-pago" class="scroll-mt-40 text-2xl font-semibold text-gray-900 mb-3">{{ 'ABOUT.PAYMENT_TITLE' | translate }}</h2>
-        <ul class="list-disc list-inside text-gray-700 space-y-1 mb-8">
-            <li>{{ 'ABOUT.PAYMENT_ITEM1' | translate }}</li>
-            <li>{{ 'ABOUT.PAYMENT_ITEM2' | translate }}</li>
-            <li>{{ 'ABOUT.PAYMENT_ITEM3' | translate }}</li>
-        </ul>
+        <h2 id="preguntas" class="scroll-mt-40 text-2xl font-semibold text-gray-900 mb-3">{{ 'ABOUT.FAQ_TITLE' | translate }}</h2>
+        <dl class="text-gray-700 space-y-3 mb-8">
+            <div>
+                <dt class="font-semibold text-gray-900">{{ 'ABOUT.FAQ_Q1' | translate }}</dt>
+                <dd>{{ 'ABOUT.FAQ_A1' | translate }}</dd>
+            </div>
+            <div>
+                <dt class="font-semibold text-gray-900">{{ 'ABOUT.FAQ_Q2' | translate }}</dt>
+                <dd><a routerLink="/aviso-legal" fragment="privacidad" class="hover:underline">{{ 'ABOUT.FAQ_A2' | translate }}</a></dd>
+            </div>
+            <div>
+                <dt class="font-semibold text-gray-900">{{ 'ABOUT.FAQ_Q3' | translate }}</dt>
+                <dd>{{ 'ABOUT.FAQ_A3' | translate }}</dd>
+            </div>
+        </dl>
 
-        <!-- Sección 4 -->
-        <h2 id="preguntas-frecuentes" class="scroll-mt-40 text-2xl font-semibold text-gray-900 mb-3">{{ 'ABOUT.FAQ_TITLE' | translate }}</h2>
-        <ul class="list-disc list-inside text-gray-700 space-y-1 mb-8">
-            <li>{{ 'ABOUT.FAQ_ITEM1' | translate }}</li>
-            <li>{{ 'ABOUT.FAQ_ITEM2' | translate }}</li>
-            <li>{{ 'ABOUT.FAQ_ITEM3' | translate }}</li>
-            <li>{{ 'ABOUT.FAQ_ITEM4' | translate }}</li>
-        </ul>
+        <h2 id="proyecto" class="scroll-mt-40 text-2xl font-semibold text-gray-900 mb-3">{{ 'ABOUT.PROJECT_TITLE' | translate }}</h2>
+        <p class="text-gray-700 mb-8">{{ 'ABOUT.PROJECT_TEXT' | translate }}</p>
 
-        <!-- Sección 5 -->
-        <h2 id="quienes-somos" class="scroll-mt-40 text-2xl font-semibold text-gray-900 mb-3">{{ 'ABOUT.WHO_TITLE' | translate }}</h2>
-        <p class="text-gray-700 mb-8">
-            {{ 'ABOUT.WHO_TEXT' | translate }}
+        <h2 id="tecnologias" class="scroll-mt-40 text-2xl font-semibold text-gray-900 mb-3">{{ 'ABOUT.TECH_TITLE' | translate }}</h2>
+        <ul class="list-disc list-inside text-gray-700 space-y-1 mb-4">
+            <li>{{ 'ABOUT.TECH_ITEM1' | translate }}</li>
+            <li>{{ 'ABOUT.TECH_ITEM2' | translate }}</li>
+            <li>{{ 'ABOUT.TECH_ITEM3' | translate }}</li>
+            <li>{{ 'ABOUT.TECH_ITEM4' | translate }}</li>
+        </ul>
+        <p class="text-gray-700">
+            <a href="https://github.com/Daniel-goga-GIT/gogaming" target="_blank" rel="noopener" class="text-red-600 hover:underline">{{ 'ABOUT.SOURCE_TEXT' | translate }}</a>
         </p>
-
-        <!-- Sección 6 -->
-        <h2 id="marcas" class="scroll-mt-40 text-2xl font-semibold text-gray-900 mb-3">{{ 'ABOUT.BRANDS_TITLE' | translate }}</h2>
-        <ul class="list-disc list-inside text-gray-700 space-y-1 mb-8">
-            <li>Razer</li>
-            <li>Logitech</li>
-            <li>SteelSeries</li>
-            <li>HyperX</li>
-            <li>{{ 'ABOUT.BRANDS_MORE' | translate }}</li>
-        </ul>
-
-        <!-- Sección 7 -->
-        <h2 id="condiciones" class="scroll-mt-40 text-2xl font-semibold text-gray-900 mb-3">{{ 'ABOUT.CONDITIONS_TITLE' | translate }}</h2>
-        <ul class="list-disc list-inside text-gray-700 space-y-1 mb-8">
-            <li>{{ 'ABOUT.CONDITIONS_ITEM1' | translate }}</li>
-            <li>{{ 'ABOUT.CONDITIONS_ITEM2' | translate }}</li>
-            <li>{{ 'ABOUT.CONDITIONS_ITEM3' | translate }}</li>
-            <li>{{ 'ABOUT.CONDITIONS_ITEM4' | translate }}</li>
-        </ul>
-
-        <!-- Sección 8 -->
-        <h2 id="contactar" class="scroll-mt-40 text-2xl font-semibold text-gray-900 mb-3">{{ 'ABOUT.CONTACT_TITLE' | translate }}</h2>
-        <ul class="list-disc list-inside text-gray-700 space-y-1 mb-8">
-            <li>{{ 'ABOUT.CONTACT_EMAIL' | translate }}: <a href="mailto:soporte@gogaming.com" class="text-red-600 hover:underline">soporte@gogaming.com</a></li>
-            <li>{{ 'ABOUT.CONTACT_PHONE' | translate }}: +34 600 123 456</li>
-            <li>{{ 'ABOUT.CONTACT_SOCIAL' | translate }}: <span class="text-red-600 font-semibold">Instagram / Twitter</span></li>
-        </ul>
-
-        <!-- Sección 9 -->
-        <h2 id="contacto" class="scroll-mt-40 text-2xl font-semibold text-gray-900 mb-3">{{ 'ABOUT.HELP_TITLE' | translate }}</h2>
-        <p class="text-gray-700 mb-8">
-            {{ 'ABOUT.HELP_TEXT' | translate }}
-        </p>
-
-        <!-- Sección 10 -->
-        <h2 id="devoluciones" class="scroll-mt-40 text-2xl font-semibold text-gray-900 mb-3">{{ 'ABOUT.RETURNS_TITLE' | translate }}</h2>
-        <ul class="list-disc list-inside text-gray-700 space-y-1">
-            <li>{{ 'ABOUT.RETURNS_ITEM1' | translate }}</li>
-            <li>{{ 'ABOUT.RETURNS_ITEM2' | translate }}</li>
-            <li>{{ 'ABOUT.RETURNS_ITEM3' | translate }}</li>
-            <li>{{ 'ABOUT.RETURNS_ITEM4' | translate }}</li>
-        </ul>
     </div>
 </section>

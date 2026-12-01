@@ -5,6 +5,7 @@ import { Footer } from './layout/footer/footer'
 import { AiChatComponent } from './layout/ai-chat/ai-chat.component'
 import { ToastContainer } from './layout/toast-container/toast-container'
 import { ConfirmDialog } from './layout/confirm-dialog/confirm-dialog'
+import { DemoBanner } from './layout/demo-banner/demo-banner'
 import { CommonModule } from '@angular/common'
 import { filter } from 'rxjs/operators'
 import { Subscription } from 'rxjs'
@@ -12,7 +13,7 @@ import { TranslateModule } from '@ngx-translate/core'
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Header, Footer, AiChatComponent, ToastContainer, ConfirmDialog, CommonModule, TranslateModule],
+  imports: [RouterOutlet, DemoBanner, Header, Footer, AiChatComponent, ToastContainer, ConfirmDialog, CommonModule, TranslateModule],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })

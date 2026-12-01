@@ -12,6 +12,7 @@ import { Me } from './features/me/me';
 import { Cart } from './features/cart/cart';
 import { PagoCompletado } from './features/pago-completado/pago-completado';
 import { OAuthCallback } from './features/oauth-callback/oauth-callback';
+import { Legal } from './features/legal/legal';
 
 import { ListadoProductos } from './features/productos/listado/listado-productos';
 import { DetalleProducto } from './features/productos/detalle/detalle-producto';
@@ -26,6 +27,7 @@ export const routes: Routes = [
   { path: 'dashboard', component: Dashboard, canActivate: [authGuard] },
   { path: 'twofactor', component: Twofactor },
   { path: 'about', component: About },
+  { path: 'aviso-legal', component: Legal },
   { path: 'buscar', component: Buscar },
   { path: 'login', component: Login },
   { path: 'register', component: Register },
